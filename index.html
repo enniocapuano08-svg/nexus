@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090b10">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="NEXUS">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>NEXUS — Personal & Business Manager</title>
+<style>
+:root{--bg:#090b10;--panel:#11151e;--panel2:#171d29;--line:#252d3b;--text:#f2f4f8;--muted:#929bad;--gold:#c7a66a;--gold2:#e1c48b;--green:#65c99a;--red:#ed8585;--blue:#85aef4;--radius:18px}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#151b28 0,#090b10 54%);color:var(--text);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+.app{max-width:1080px;margin:auto;padding:18px 16px 100px}
+header{display:flex;align-items:center;justify-content:space-between;margin:6px 0 22px}
+.brand{display:flex;gap:11px;align-items:center}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(145deg,#e4c98f,#987344);display:grid;place-items:center;color:#111;font-weight:900;letter-spacing:-1px;box-shadow:0 6px 24px #c7a66a33}
+.brand h1{font-size:18px;letter-spacing:3px;margin:0}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:1.6px}
+.iconbtn,.nav button{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:13px;padding:10px 12px}
+h2{font-size:23px;margin:8px 0 4px;letter-spacing:-.5px}h3{font-size:15px;margin:0 0 12px}.muted{color:var(--muted)}.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:1.7px;color:var(--gold);font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:13px}.card{background:linear-gradient(145deg,#151b26,#10141c);border:1px solid var(--line);border-radius:var(--radius);padding:16px;min-width:0}.span12{grid-column:span 12}.span8{grid-column:span 8}.span6{grid-column:span 6}.span4{grid-column:span 4}
+.stat{font-size:27px;font-weight:750;letter-spacing:-1px;margin-top:5px}.statlabel{font-size:12px;color:var(--muted)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.stack{display:flex;flex-direction:column;gap:10px}
+.pill{display:inline-flex;align-items:center;gap:5px;border:1px solid #55472f;background:#292319;color:var(--gold2);padding:5px 9px;border-radius:30px;font-size:11px}
+.btn{border:0;border-radius:12px;background:linear-gradient(135deg,#d9bd83,#ae8950);color:#111;font-weight:750;padding:11px 14px}.btn.secondary{background:#202838;color:var(--text);border:1px solid var(--line)}.btn.ghost{background:transparent;color:var(--muted);border:1px solid var(--line)}.btn.danger{background:#3a2024;color:#ffb5b5;border:1px solid #63333b}
+input,select,textarea{width:100%;border:1px solid var(--line);background:#0d1119;color:var(--text);border-radius:11px;padding:11px 12px;outline:none}input:focus,select:focus,textarea:focus{border-color:var(--gold)}label{display:block;color:var(--muted);font-size:12px;margin:0 0 6px}.field{margin:10px 0}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.formgrid .full{grid-column:1/-1}
+.nav{position:fixed;bottom:0;left:0;right:0;z-index:10;background:#0b0e15ee;backdrop-filter:blur(20px);border-top:1px solid var(--line);display:flex;justify-content:center;padding:9px 8px calc(9px + env(safe-area-inset-bottom));gap:5px}
+.nav button{flex:1;max-width:150px;padding:9px 4px;font-size:11px;color:var(--muted);border:0;background:transparent}.nav button.active{background:#242536;color:var(--gold2)}
+.view{display:none}.view.active{display:block}.listitem{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}.listitem:last-child{border:0}.dot{width:9px;height:9px;border-radius:50%;background:var(--gold);flex:none}.grow{flex:1;min-width:0}.small{font-size:12px;color:var(--muted)}.amount{font-weight:700;font-variant-numeric:tabular-nums}.positive{color:var(--green)}.negative{color:var(--red)}
+.progress{height:7px;background:#252d3a;border-radius:20px;overflow:hidden}.progress>i{display:block;height:100%;background:linear-gradient(90deg,#987344,#e1c48b);border-radius:20px}
+.tabs{display:flex;gap:7px;overflow:auto;margin:15px 0}.tabs button{white-space:nowrap;border:1px solid var(--line);border-radius:30px;padding:8px 12px;background:var(--panel);color:var(--muted);font-size:12px}.tabs button.active{background:#30291f;color:var(--gold2);border-color:#655337}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{text-align:left;padding:10px 6px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-weight:600;font-size:11px}
+.actions{display:flex;gap:7px;flex-wrap:wrap}.empty{padding:20px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:14px}
+.modal{position:fixed;inset:0;background:#000a;display:none;align-items:flex-end;justify-content:center;z-index:30;padding:12px}.modal.show{display:flex}.sheet{background:#121823;border:1px solid var(--line);border-radius:22px 22px 16px 16px;padding:20px;width:min(620px,100%);max-height:88vh;overflow:auto}.sheet h3{font-size:18px}
+.check{width:18px;height:18px;accent-color:var(--gold)}.dayhead{font-size:12px;color:var(--gold);font-weight:800;letter-spacing:1px;margin:17px 0 5px}
+.notice{border:1px solid #51452f;background:#211e18;color:#d9c49c;padding:12px;border-radius:13px;font-size:12px}
+@media(min-width:760px){.app{padding:28px 26px 40px}.nav{position:sticky;bottom:auto;top:0;background:#0b0e15;border:1px solid var(--line);border-radius:15px;margin:0 auto 22px;max-width:700px}.nav button{max-width:none}.modal{align-items:center}.span4{grid-column:span 4}}
+@media(max-width:600px){.span8,.span6,.span4{grid-column:span 12}.stat{font-size:24px}.formgrid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+ <div class="brand"><div class="logo">N</div><div><h1>NEXUS</h1><small>PERSONAL & BUSINESS MANAGER</small></div></div>
+ <button class="iconbtn" onclick="openSettings()" aria-label="Impostazioni">⚙</button>
+</header>
+
+<main>
+<section id="dashboard" class="view active">
+ <div class="eyebrow" id="todayLabel">IL TUO CENTRO DI CONTROLLO</div><h2>Buonasera.</h2><p class="muted" style="margin-top:0">Una cosa alla volta. Costruisci con costanza.</p>
+ <div class="grid">
+  <div class="card span4"><div class="statlabel">PROGETTI ATTIVI</div><div class="stat" id="statProjects">3</div><div class="small">Cappelli · Paestum Heritage · Reselling</div></div>
+  <div class="card span4"><div class="statlabel">ATTIVITÀ OGGI</div><div class="stat" id="statTasks">0</div><div class="small">Da completare</div></div>
+  <div class="card span4"><div class="statlabel">SALDO MOVIMENTI</div><div class="stat" id="statBalance">€0</div><div class="small">Periodo registrato</div></div>
+  <div class="card span8"><div class="row"><h3>Agenda di oggi</h3><button class="btn secondary" onclick="showView('agenda')">Apri agenda →</button></div><div id="todayAgenda"></div></div>
+  <div class="card span4"><h3>Le 3 priorità</h3><div id="priorityList"></div><button class="btn secondary" style="width:100%;margin-top:10px" onclick="quickTask()">＋ Aggiungi attività</button></div>
+  <div class="card span6"><h3>Progetti imprenditoriali</h3><div id="projectSummary"></div></div>
+  <div class="card span6"><h3>Focus della settimana</h3><div id="weeklyFocus"></div></div>
+  <div class="card span12"><div class="row"><div><div class="eyebrow">PROMEMORIA</div><b>Il tuo sistema, le tue regole</b></div><span class="pill">Modificabile</span></div><p class="small">Gli orari sono una base iniziale. Puoi aggiungere, spostare o eliminare impegni e cambiare le attività in qualsiasi momento.</p></div>
+ </div>
+</section>
+
+<section id="agenda" class="view">
+ <div class="eyebrow">PIANIFICAZIONE</div><h2>Agenda</h2><p class="muted">Impegni ricorrenti e attività modificabili.</p>
+ <div class="actions"><button class="btn" onclick="openEvent()">＋ Nuovo impegno</button><button class="btn secondary" onclick="openTask()">＋ Attività</button></div>
+ <div class="tabs" id="agendaTabs"></div><div id="agendaContent"></div>
+</section>
+
+<section id="business" class="view">
+ <div class="eyebrow">OPERATIVITÀ</div><h2>Business manager</h2><p class="muted">Tre progetti, un unico controllo.</p>
+ <div class="tabs" id="businessTabs">
+  <button class="active" onclick="businessTab('Cappelli',this)">Cappelli</button><button onclick="businessTab('Paestum Heritage',this)">Magliette</button><button onclick="businessTab('Reselling',this)">Reselling</button>
+ </div>
+ <div id="businessContent"></div>
+</section>
+
+<section id="finance" class="view">
+ <div class="eyebrow">CONTROLLO ECONOMICO</div><h2>Finanze</h2><p class="muted">Registra ogni entrata e uscita per conoscere il margine reale.</p>
+ <div class="grid">
+  <div class="card span4"><div class="statlabel">RICAVI</div><div class="stat positive" id="revTotal">€0</div></div>
+  <div class="card span4"><div class="statlabel">COSTI</div><div class="stat negative" id="costTotal">€0</div></div>
+  <div class="card span4"><div class="statlabel">RISULTATO</div><div class="stat" id="netTotal">€0</div></div>
+  <div class="card span12"><div class="row"><h3>Movimenti</h3><button class="btn" onclick="openTransaction()">＋ Registra movimento</button></div><div id="transactions"></div></div>
+ </div>
+</section>
+
+<section id="goals" class="view">
+ <div class="eyebrow">CRESCITA PERSONALE</div><h2>Obiettivi & abitudini</h2><p class="muted">Progressi sostenibili, non perfezione.</p>
+ <div class="actions"><button class="btn" onclick="openGoal()">＋ Nuovo obiettivo</button><button class="btn secondary" onclick="openHabit()">＋ Abitudine</button></div>
+ <div class="grid" style="margin-top:14px"><div class="card span6"><h3>Obiettivi</h3><div id="goalList"></div></div><div class="card span6"><h3>Abitudini</h3><div id="habitList"></div></div></div>
+</section>
+
+<section id="settings" class="view">
+ <div class="eyebrow">PERSONALIZZAZIONE</div><h2>Impostazioni</h2><p class="muted">NEXUS può cambiare insieme ai tuoi impegni.</p>
+ <div class="card stack">
+  <h3>Profilo e preferenze</h3><div class="field"><label>Nome visualizzato</label><input id="userName" placeholder="Il tuo nome"></div><div class="field"><label>Obiettivo principale</label><input id="mainGoal" value="Creare un'attività stabile e organizzata"></div><button class="btn" onclick="saveProfile()">Salva preferenze</button>
+  <hr style="border:0;border-top:1px solid var(--line);width:100%">
+  <h3>Backup dei dati</h3><p class="small">Esporta una copia dei tuoi dati oppure importa un backup precedente.</p><div class="actions"><button class="btn secondary" onclick="exportData()">Esporta backup JSON</button><label class="btn secondary" style="display:inline-block;margin:0">Importa backup<input type="file" accept="application/json" onchange="importData(event)" style="display:none"></label></div>
+  <hr style="border:0;border-top:1px solid var(--line);width:100%">
+  <h3>Installazione su iPhone</h3><p class="small">Apri NEXUS in Safari, premi Condividi e scegli “Aggiungi alla schermata Home”. Per funzionare come app installabile e offline, i file devono essere pubblicati su un sito HTTPS.</p>
+  <div class="notice">I dati di questa versione sono salvati sul dispositivo tramite memoria locale del browser. Non sono sincronizzati automaticamente tra iPhone e computer. Esporta periodicamente un backup.</div>
+  <button class="btn danger" onclick="resetData()">Ripristina dati iniziali</button>
+ </div>
+</section>
+</main>
+</div>
+
+<nav class="nav">
+ <button class="active" data-view="dashboard" onclick="showView('dashboard')">⌂<br>Home</button>
+ <button data-view="agenda" onclick="showView('agenda')">▦<br>Agenda</button>
+ <button data-view="business" onclick="showView('business')">◇<br>Business</button>
+ <button data-view="finance" onclick="showView('finance')">€<br>Finanze</button>
+ <button data-view="goals" onclick="showView('goals')">◎<br>Obiettivi</button>
+</nav>
+
+<div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="sheet"><div class="row"><h3 id="modalTitle">Nuovo elemento</h3><button class="iconbtn" onclick="closeModal()">✕</button></div><div id="modalBody"></div></div></div>
+
+<script>
+const DAYS=['Domenica','Lunedì','Martedì','Mercoledì','Giovedì','Venerdì','Sabato'];
+const money=n=>new Intl.NumberFormat('it-IT',{style:'currency',currency:'EUR'}).format(Number(n)||0);
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const today=()=>new Date().toISOString().slice(0,10);
+const initial=()=>({
+ profile:{name:'',mainGoal:'Creare un'attività stabile e organizzata'},
+ events:[
+  ...['Lunedì','Martedì','Mercoledì','Giovedì','Venerdì','Sabato'].map(d=>({id:uid(),title:'Scuola',day:d,start:'08:10',end:'13:10',category:'Scuola',repeat:true})),
+  {id:uid(),title:'Palestra',day:'Lunedì',start:'16:00',end:'17:30',category:'Benessere',repeat:true},
+  {id:uid(),title:'Palestra',day:'Martedì',start:'16:00',end:'17:30',category:'Benessere',repeat:true},
+  {id:uid(),title:'Palestra',day:'Giovedì',start:'16:00',end:'17:30',category:'Benessere',repeat:true},
+  {id:uid(),title:'Palestra',day:'Sabato',start:'15:00',end:'16:30',category:'Benessere',repeat:true},
+  {id:uid(),title:'Corso di inglese',day:'Venerdì',start:'15:30',end:'16:30',category:'Formazione',repeat:true},
+  {id:uid(),title:'Lavoro cappelli',day:'Lunedì',start:'20:00',end:'21:00',category:'Business',repeat:true},
+  {id:uid(),title:'Ricerca reselling',day:'Martedì',start:'20:00',end:'20:45',category:'Business',repeat:true},
+  {id:uid(),title:'Paestum Heritage',day:'Mercoledì',start:'16:00',end:'17:30',category:'Business',repeat:true},
+  {id:uid(),title:'Produzione cappelli',day:'Giovedì',start:'20:00',end:'21:00',category:'Business',repeat:true},
+  {id:uid(),title:'Controllo ordini',day:'Venerdì',start:'17:00',end:'17:30',category:'Business',repeat:true},
+  {id:uid(),title:'Revisione e pianificazione',day:'Domenica',start:'15:30',end:'16:30',category:'Organizzazione',repeat:true}
+ ],
+ tasks:[],transactions:[],
+ projects:[
+  {id:'hats',name:'Cappelli',description:'Vendita già avviata',status:'Attivo',items:[]},
+  {id:'shirts',name:'Paestum Heritage',description:'Magliette già realizzate',status:'Sviluppo commerciale',items:[]},
+  {id:'resell',name:'Reselling',description:'Acquisto e rivendita occasionale',status:'In sviluppo',items:[]}
+ ],
+ goals:[
+  {id:uid(),name:'Rendere stabile l’attività dei cappelli',target:'90 giorni',done:false},
+  {id:uid(),name:'Avviare la vendita delle magliette',target:'30 giorni',done:false},
+  {id:uid(),name:'Organizzare il processo di reselling',target:'60 giorni',done:false}
+ ],
+ habits:[{id:uid(),name:'Routine serale',frequency:'Ogni giorno',done:{}},{id:uid(),name:'Cura personale',frequency:'Ogni giorno',done:{}},{id:uid(),name:'Pianificazione',frequency:'Domenica',done:{}}]
+});
+let db;try{db=JSON.parse(localStorage.getItem('nexus-data'))||initial()}catch(e){db=initial()}
+function save(){localStorage.setItem('nexus-data',JSON.stringify(db));render()}
+function showView(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===id));if(id==='settings'){}window.scrollTo(0,0)}
+function openModal(title,html){document.getElementById('modalTitle').textContent=title;document.getElementById('modalBody').innerHTML=html;document.getElementById('modal').classList.add('show')}
+function closeModal(){document.getElementById('modal').classList.remove('show')}
+function field(label,name,type='text',value='',extra=''){return `<div class="field"><label>${label}</label><input name="${name}" type="${type}" value="${String(value).replaceAll('"','&quot;')}" ${extra}></div>`}
+function selectField(label,name,opts,value=''){return `<div class="field"><label>${label}</label><select name="${name}">${opts.map(o=>`<option ${o===value?'selected':''}>${o}</option>`).join('')}</select></div>`}
+function formData(){return Object.fromEntries(new FormData(document.querySelector('#modalBody form')))}
+function openEvent(ev=null){
+ const e=ev||{title:'',day:DAYS[new Date().getDay()],start:'16:00',end:'17:00',category:'Personale',repeat:true};
+ openModal(ev?'Modifica impegno':'Nuovo impegno',`<form onsubmit="saveEvent(event,'${ev?.id||''}')">${field('Nome impegno','title','text',e.title,'required')}<div class="formgrid">${selectField('Giorno','day',DAYS,e.day)}${selectField('Categoria','category',['Scuola','Business','Formazione','Benessere','Personale','Organizzazione'],e.category)}${field('Inizio','start','time',e.start)}${field('Fine','end','time',e.end)}</div><div class="field"><label><input type="checkbox" name="repeat" ${e.repeat?'checked':''} style="width:auto"> Ripeti ogni settimana</label></div><div class="actions"><button class="btn">Salva impegno</button>${ev?`<button type="button" class="btn danger" onclick="deleteEvent('${ev.id}')">Elimina</button>`:''}</div></form>`);
+}
+function saveEvent(ev,id){ev.preventDefault();let f=formData();f.repeat=document.querySelector('[name=repeat]').checked;if(id)db.events=db.events.map(x=>x.id===id?{...x,...f}:x);else db.events.push({id:uid(),...f});closeModal();save()}
+function deleteEvent(id){if(confirm('Eliminare questo impegno?')){db.events=db.events.filter(x=>x.id!==id);closeModal();save()}}
+function openTask(t=null){let x=t||{title:'',date:today(),time:'',priority:'Media',done:false};openModal(t?'Modifica attività':'Nuova attività',`<form onsubmit="saveTask(event,'${t?.id||''}')">${field('Attività','title','text',x.title,'required')}<div class="formgrid">${field('Data','date','date',x.date)}${field('Orario (facoltativo)','time','time',x.time)}</div>${selectField('Priorità','priority',['Alta','Media','Bassa'],x.priority)}<button class="btn">Salva attività</button></form>`)}
+function saveTask(ev,id){ev.preventDefault();let f=formData();f.done=false;if(id)db.tasks=db.tasks.map(x=>x.id===id?{...x,...f}:x);else db.tasks.push({id:uid(),...f});closeModal();save()}
+function quickTask(){openTask()}
+function toggleTask(id){let t=db.tasks.find(x=>x.id===id);t.done=!t.done;save()}
+function renderAgenda(){let tabs=document.getElementById('agendaTabs');tabs.innerHTML=DAYS.map(d=>`<button class="${d===selectedDay?'active':''}" onclick="selectedDay='${d}';renderAgenda()">${d.slice(0,3)}</button>`).join('');let evs=db.events.filter(e=>e.day===selectedDay).sort((a,b)=>a.start.localeCompare(b.start));let tasks=db.tasks.filter(t=>t.date===today()||DAYS[new Date(t.date+'T12:00:00').getDay()]===selectedDay);document.getElementById('agendaContent').innerHTML=`<div class="card"><div class="row"><h3>${selectedDay}</h3><span class="pill">${evs.length} impegni</span></div>${evs.length?evs.map(e=>`<div class="listitem"><div class="dot"></div><div class="grow"><b>${e.title}</b><div class="small">${e.start}–${e.end} · ${e.category}${e.repeat?' · Ricorrente':''}</div></div><button class="iconbtn" onclick="openEvent(db.events.find(x=>x.id==='${e.id}'))">✎</button></div>`).join(''):'<div class="empty">Nessun impegno programmato.</div>'}</div><div class="card" style="margin-top:12px"><h3>Attività collegate</h3>${tasks.length?tasks.map(t=>`<div class="listitem"><input class="check" type="checkbox" ${t.done?'checked':''} onchange="toggleTask('${t.id}')"><div class="grow"><b>${t.title}</b><div class="small">${t.time||'Senza orario'} · ${t.priority}</div></div><button class="iconbtn" onclick="openTask(db.tasks.find(x=>x.id==='${t.id}'))">✎</button></div>`).join(''):'<div class="empty">Nessuna attività per questo giorno.</div>'}</div>`}
+let selectedDay=DAYS[new Date().getDay()],selectedBusiness='Cappelli';
+function businessTab(name,btn){selectedBusiness=name;document.querySelectorAll('#businessTabs button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');renderBusiness()}
+function renderBusiness(){let p=db.projects.find(x=>x.name===selectedBusiness);let items=p.items||[];document.getElementById('businessContent').innerHTML=`<div class="card"><div class="row"><div><div class="eyebrow">PROGETTO</div><h3 style="font-size:20px;margin:4px 0">${p.name}</h3><div class="small">${p.description}</div></div><span class="pill">${p.status}</span></div><div class="actions" style="margin:15px 0"><button class="btn" onclick="openProduct('${p.id}')">＋ Aggiungi prodotto</button><button class="btn secondary" onclick="openBusinessTask('${p.id}')">＋ Attività progetto</button></div><h3>Inventario e prodotti</h3>${items.length?`<table><thead><tr><th>Prodotto</th><th>Q.tà</th><th>Costo</th><th>Prezzo</th><th></th></tr></thead><tbody>${items.map(it=>`<tr><td>${it.name}</td><td>${it.qty}</td><td>${money(it.cost)}</td><td>${money(it.price)}</td><td><button class="iconbtn" onclick="editProduct('${p.id}','${it.id}')">✎</button></td></tr>`).join('')}</tbody></table>`:'<div class="empty">Ancora nessun prodotto registrato. Aggiungi il tuo inventario iniziale.</div>'}</div>`}
+function openProduct(pid,it=null){let x=it||{name:'',qty:1,cost:'',price:''};openModal(it?'Modifica prodotto':'Nuovo prodotto',`<form onsubmit="saveProduct(event,'${pid}','${it?.id||''}')">${field('Nome prodotto','name','text',x.name,'required')}<div class="formgrid">${field('Quantità','qty','number',x.qty,'min="0"')} ${field('Costo unitario (€)','cost','number',x.cost,'step="0.01" min="0"')}${field('Prezzo vendita (€)','price','number',x.price,'step="0.01" min="0"')}</div><button class="btn">Salva prodotto</button></form>`)}
+function editProduct(pid,iid){let p=db.projects.find(x=>x.id===pid);openProduct(pid,p.items.find(x=>x.id===iid))}
+function saveProduct(ev,pid,id){ev.preventDefault();let f=formData(),p=db.projects.find(x=>x.id===pid);f.qty=Number(f.qty);f.cost=Number(f.cost);f.price=Number(f.price);if(id)p.items=p.items.map(x=>x.id===id?{...x,...f}:x);else p.items.push({id:uid(),...f});closeModal();save()}
+function openBusinessTask(pid){openModal('Attività progetto',`<form onsubmit="saveBusinessTask(event,'${pid}')">${field('Cosa devi fare?','title','text','','required')}${field('Scadenza','date','date',today())}<button class="btn">Aggiungi alla lista</button></form>`)}
+function saveBusinessTask(ev,pid){ev.preventDefault();let f=formData();db.tasks.push({id:uid(),...f,priority:'Media',done:false,project:pid});closeModal();save()}
+function openTransaction(){openModal('Registra movimento',`<form onsubmit="saveTransaction(event)">${field('Descrizione','description','text','','required')}<div class="formgrid">${selectField('Tipo','type',['Ricavo','Costo'])}${selectField('Progetto','project',['Cappelli','Paestum Heritage','Reselling'])}${field('Importo (€)','amount','number','','step="0.01" min="0" required')}${field('Data','date','date',today())}</div><button class="btn">Registra</button></form>`)}
+function saveTransaction(ev){ev.preventDefault();let f=formData();f.amount=Number(f.amount);db.transactions.unshift({id:uid(),...f});closeModal();save()}
+function renderFinance(){let rev=db.transactions.filter(t=>t.type==='Ricavo').reduce((s,t)=>s+t.amount,0),cost=db.transactions.filter(t=>t.type==='Costo').reduce((s,t)=>s+t.amount,0);document.getElementById('revTotal').textContent=money(rev);document.getElementById('costTotal').textContent=money(cost);document.getElementById('netTotal').textContent=money(rev-cost);document.getElementById('netTotal').className='stat '+(rev-cost>=0?'positive':'negative');document.getElementById('transactions').innerHTML=db.transactions.length?`<table><thead><tr><th>Movimento</th><th>Progetto</th><th>Tipo</th><th>Importo</th></tr></thead><tbody>${db.transactions.map(t=>`<tr><td>${t.description}<div class="small">${t.date}</div></td><td>${t.project}</td><td>${t.type}</td><td class="${t.type==='Ricavo'?'positive':'negative'}">${t.type==='Costo'?'-':'+'}${money(t.amount)}</td></tr>`).join('')}</tbody></table>`:'<div class="empty">Nessun movimento registrato. Inserisci il primo ricavo o costo.</div>'}
+function openGoal(){openModal('Nuovo obiettivo',`<form onsubmit="saveGoal(event)">${field('Obiettivo','name','text','','required')}${field('Scadenza / orizzonte','target','text','30 giorni')}<button class="btn">Salva obiettivo</button></form>`)}
+function saveGoal(ev){ev.preventDefault();db.goals.push({id:uid(),...formData(),done:false});closeModal();save()}
+function toggleGoal(id){let g=db.goals.find(x=>x.id===id);g.done=!g.done;save()}
+function openHabit(){openModal('Nuova abitudine',`<form onsubmit="saveHabit(event)">${field('Nome abitudine','name','text','','required')}${selectField('Frequenza','frequency',['Ogni giorno','3 volte a settimana','Ogni settimana','Domenica'])}<button class="btn">Salva abitudine</button></form>`)}
+function saveHabit(ev){ev.preventDefault();db.habits.push({id:uid(),...formData(),done:{}});closeModal();save()}
+function toggleHabit(id){let h=db.habits.find(x=>x.id===id);h.done[today()]=!h.done[today()];save()}
+function renderGoals(){document.getElementById('goalList').innerHTML=db.goals.map(g=>`<div class="listitem"><input class="check" type="checkbox" ${g.done?'checked':''} onchange="toggleGoal('${g.id}')"><div class="grow"><b>${g.name}</b><div class="small">${g.target||''}</div></div></div>`).join('')||'<div class="empty">Nessun obiettivo.</div>';document.getElementById('habitList').innerHTML=db.habits.map(h=>`<div class="listitem"><input class="check" type="checkbox" ${h.done[today()]?'checked':''} onchange="toggleHabit('${h.id}')"><div class="grow"><b>${h.name}</b><div class="small">${h.frequency}</div></div></div>`).join('')||'<div class="empty">Nessuna abitudine.</div>'}
+function renderDashboard(){let d=DAYS[new Date().getDay()],evs=db.events.filter(e=>e.day===d).sort((a,b)=>a.start.localeCompare(b.start));document.getElementById('todayLabel').textContent=new Date().toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'}).toUpperCase();document.getElementById('todayAgenda').innerHTML=evs.length?evs.map(e=>`<div class="listitem"><div class="dot"></div><div class="grow"><b>${e.title}</b><div class="small">${e.start}–${e.end}</div></div><span class="small">${e.category}</span></div>`).join(''):'<div class="empty">Giornata senza impegni programmati.</div>';let pending=db.tasks.filter(t=>!t.done).slice(0,3);document.getElementById('statTasks').textContent=db.tasks.filter(t=>!t.done&&(t.date===today())).length;document.getElementById('priorityList').innerHTML=pending.length?pending.map(t=>`<div class="listitem"><input class="check" type="checkbox" onchange="toggleTask('${t.id}')"><div class="grow"><b>${t.title}</b><div class="small">${t.date||'Senza data'}</div></div></div>`).join(''):'<div class="empty">Aggiungi le tue priorità.</div>';document.getElementById('projectSummary').innerHTML=db.projects.map(p=>`<div class="listitem"><div class="dot"></div><div class="grow"><b>${p.name}</b><div class="small">${p.description}</div></div><span class="small">${(p.items||[]).length} prodotti</span></div>`).join('');let rev=db.transactions.filter(t=>t.type==='Ricavo').reduce((s,t)=>s+t.amount,0),cost=db.transactions.filter(t=>t.type==='Costo').reduce((s,t)=>s+t.amount,0);document.getElementById('statBalance').textContent=money(rev-cost);document.getElementById('weeklyFocus').innerHTML='<div class="listitem"><div class="dot"></div><div class="grow"><b>Cappelli</b><div class="small">Ordini, catalogo e processo di vendita</div></div></div><div class="listitem"><div class="dot"></div><div class="grow"><b>Paestum Heritage</b><div class="small">Catalogo e promozione delle magliette</div></div></div><div class="listitem"><div class="dot"></div><div class="grow"><b>Reselling</b><div class="small">Ricerca selettiva e margini</div></div></div>'}
+function saveProfile(){db.profile.name=document.getElementById('userName').value;db.profile.mainGoal=document.getElementById('mainGoal').value;save();alert('Preferenze salvate.')}
+function openSettings(){showView('settings');document.getElementById('userName').value=db.profile.name||'';document.getElementById('mainGoal').value=db.profile.mainGoal||''}
+function exportData(){let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='nexus-backup-'+today()+'.json';a.click();URL.revokeObjectURL(a.href)}
+function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!x.events||!x.projects)throw Error();db=x;save();alert('Backup importato.')}catch(err){alert('File di backup non valido.')}};r.readAsText(f)}
+function resetData(){if(confirm('Vuoi ripristinare i dati iniziali? I dati attuali verranno sostituiti. Esporta prima un backup se vuoi conservarli.')){db=initial();save();openSettings()}}
+function render(){renderDashboard();renderAgenda();renderBusiness();renderFinance();renderGoals()}
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+render();
+</script>
+</body></html>
